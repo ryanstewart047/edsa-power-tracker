@@ -947,56 +947,44 @@ function TopUpContent() {
               <button
                 type="button"
                 onClick={() => setUssdProvider('orange')}
-                className={`p-4 rounded-2xl border transition-all flex flex-col items-center justify-center gap-2.5 ${
+                aria-label="Orange Money"
+                aria-pressed={ussdProvider === 'orange'}
+                className={`p-4 sm:p-5 rounded-2xl border transition-all flex items-center justify-center ${
                   ussdProvider === 'orange'
-                    ? 'bg-orange-50 border-orange-500 shadow-md shadow-orange-500/10'
+                    ? 'bg-orange-50 border-orange-500 ring-2 ring-orange-500/20 shadow-md shadow-orange-500/10'
                     : 'bg-white border-slate-200 hover:bg-slate-50'
                 }`}
               >
-                <div className="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center overflow-hidden rounded-2xl shadow-md border border-slate-200 bg-black">
+                <div className="relative w-16 h-16 sm:w-20 sm:h-20 overflow-hidden rounded-2xl shadow-sm bg-black">
                   <Image
                     src="/assets/orange-money-logo.png"
                     alt="Orange Money"
-                    width={64}
-                    height={64}
-                    className="object-contain"
+                    width={80}
+                    height={80}
+                    className="w-full h-full object-cover"
                   />
-                </div>
-                <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="text-[11px] sm:text-xs font-mono font-black bg-orange-100 text-orange-700 border border-orange-200 px-2 py-0.5 rounded-full">
-                    *144*3*1*1#
-                  </span>
-                </div>
-                <div className="text-[10px] text-slate-500 font-semibold text-center">
-                  Asks for Amount
                 </div>
               </button>
 
               <button
                 type="button"
                 onClick={() => setUssdProvider('africell')}
-                className={`p-4 rounded-2xl border transition-all flex flex-col items-center justify-center gap-2.5 ${
+                aria-label="Africell Money"
+                aria-pressed={ussdProvider === 'africell'}
+                className={`p-4 sm:p-5 rounded-2xl border transition-all flex items-center justify-center ${
                   ussdProvider === 'africell'
-                    ? 'bg-purple-50 border-purple-500 shadow-md shadow-purple-500/10'
+                    ? 'bg-purple-50 border-purple-500 ring-2 ring-purple-500/20 shadow-md shadow-purple-500/10'
                     : 'bg-white border-slate-200 hover:bg-slate-50'
                 }`}
               >
-                <div className="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center overflow-hidden rounded-2xl shadow-md border border-slate-200 bg-[#831843]">
+                <div className="relative w-16 h-16 sm:w-20 sm:h-20 overflow-hidden rounded-2xl shadow-sm bg-[#831843]">
                   <Image
                     src="/assets/afrimoney-logo.webp"
                     alt="AfriMoney"
-                    width={64}
-                    height={64}
-                    className="object-contain"
+                    width={80}
+                    height={80}
+                    className="w-full h-full object-cover"
                   />
-                </div>
-                <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="text-[11px] sm:text-xs font-mono font-black bg-purple-100 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full">
-                    *161*2*2*1*1#
-                  </span>
-                </div>
-                <div className="text-[10px] text-slate-500 font-semibold text-center">
-                  Asks for Meter Number
                 </div>
               </button>
             </div>
@@ -1005,7 +993,7 @@ function TopUpContent() {
             <div className="bg-white border border-slate-200 rounded-[2rem] p-6 shadow-sm space-y-5 scroll-reveal">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl overflow-hidden shrink-0 border border-slate-200">
+                  <div className="w-12 h-12 rounded-2xl overflow-hidden shrink-0 shadow-sm">
                     <Image
                       src={ussdProvider === 'orange' ? '/assets/orange-money-logo.png' : '/assets/afrimoney-logo.webp'}
                       alt={ussdProvider === 'orange' ? 'Orange Money' : 'AfriMoney'}
@@ -1016,21 +1004,22 @@ function TopUpContent() {
                   </div>
                   <div className="space-y-0.5">
                     <div className="text-[10px] font-black uppercase tracking-wider text-blue-600">
-                      Straight USSD Launcher
+                      Quick USSD Top-Up
                     </div>
                     <h3 className="text-lg sm:text-xl font-black text-slate-900">
-                      {ussdProvider === 'orange' ? '*144*3*1*1#' : '*161*2*2*1*1#'}
+                      {ussdProvider === 'orange' ? 'Orange Money' : 'AfriMoney'}
                     </h3>
                     <p className="text-[11px] text-slate-500">
-                      {ussdProvider === 'orange' 
-                        ? 'Straight code: skips all menus and directly prompts for top-up amount.'
-                        : 'Straight code: skips all menus and directly prompts for meter number.'}
+                      {ussdProvider === 'orange'
+                        ? 'Opens the dialer and directly prompts for your top-up amount.'
+                        : 'Opens the dialer and directly prompts for your meter number.'}
                     </p>
                   </div>
                 </div>
 
                 <a
                   href={`tel:${ussdProvider === 'orange' ? '*144*3*1*1%23' : '*161*2*2*1*1%23'}`}
+                  aria-label={ussdProvider === 'orange' ? 'Dial Orange Money USSD' : 'Dial AfriMoney USSD'}
                   className={`inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl font-black text-sm uppercase tracking-wider transition-all shadow-md active:scale-95 shrink-0 ${
                     ussdProvider === 'orange'
                       ? 'bg-orange-500 hover:bg-orange-600 text-white shadow-orange-500/20'
@@ -1038,7 +1027,7 @@ function TopUpContent() {
                   }`}
                 >
                   <PhoneCall className="w-4 h-4" />
-                  <span>Dial {ussdProvider === 'orange' ? '*144*3*1*1#' : '*161*2*2*1*1#'}</span>
+                  <span>Dial Now</span>
                 </a>
               </div>
 
@@ -1051,7 +1040,7 @@ function TopUpContent() {
                 {ussdProvider === 'orange' ? (
                   <div className="space-y-2 text-xs">
                     <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
-                      <span className="font-semibold text-slate-700">1. Tap button above to dial <strong>*144*3*1*1#</strong></span>
+                      <span className="font-semibold text-slate-700">1. Tap the <strong>Dial Now</strong> button above</span>
                       <span className="text-[10px] font-mono bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-bold">START</span>
                     </div>
                     <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
@@ -1088,7 +1077,7 @@ function TopUpContent() {
                 ) : (
                   <div className="space-y-2 text-xs">
                     <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
-                      <span className="font-semibold text-slate-700">1. Tap button above to dial <strong>*161*2*2*1*1#</strong></span>
+                      <span className="font-semibold text-slate-700">1. Tap the <strong>Dial Now</strong> button above</span>
                       <span className="text-[10px] font-mono bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">START</span>
                     </div>
                     <div className="p-3 rounded-xl bg-purple-50/70 border border-purple-200 flex items-center justify-between">
